@@ -51,7 +51,6 @@ function Home({ isDark, setIsDark }: Props) {
                                 display: "flex",
                                 alignItems: "center",
                                 border: "none",
-                                padding:"10px",
                             }}
                             onClick={() => setIsDark(!isDark)}
                         >

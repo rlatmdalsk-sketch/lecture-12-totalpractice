@@ -19,7 +19,7 @@ function App() {
                     <BrowserRouter>
                         <Routes>
                             <Route path={"/"} element={<Home isDark={isDark} setIsDark={setIsDark} />} />
-                            <Route path={"/"} element={<Result />} />
+                            <Route path={"/result"} element={<Result />} />
                         </Routes>
                     </BrowserRouter>
                 </QueryClientProvider>
