@@ -1,22 +1,24 @@
 import GlobalStyles from "./styles/GlobalStyles.ts";
 import { ThemeProvider } from "styled-components";
-import { LightTheme } from "./styles/themes.ts";
+import { DarkTheme, LightTheme } from "./styles/themes.ts";
 import { BrowserRouter, Route, Routes } from "react-router";
 import Home from "./pages/Home.tsx";
 import Result from "./pages/Result.tsx";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useState } from "react";
 
+const client = new QueryClient();
 function App() {
-    const client = new QueryClient();
+    const [isDark, setIsDark] = useState(false);
 
     return (
         <>
-            <ThemeProvider theme={LightTheme}>
+            <ThemeProvider theme={isDark ? DarkTheme : LightTheme}>
                 <GlobalStyles />
                 <QueryClientProvider client={client}>
                     <BrowserRouter>
                         <Routes>
-                            <Route path={"/"} element={<Home />} />
+                            <Route path={"/"} element={<Home isDark={isDark} setIsDark={setIsDark} />} />
                             <Route path={"/"} element={<Result />} />
                         </Routes>
                     </BrowserRouter>
