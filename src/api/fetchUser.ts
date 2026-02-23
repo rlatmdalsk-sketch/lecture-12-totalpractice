@@ -7,5 +7,10 @@
 export const fetchFn = (userId: string) => {
     return fetch(`https://jsonplaceholder.typicode.com/users/${userId}`).then(
         (res) => res.json(),
+
     );
 };
+
+
+
+
